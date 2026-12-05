@@ -235,6 +235,7 @@ RewriteRule ^flexible-led-module-in-uae/?$ flexible-led-module-in-uae.php [L,NC]
 RewriteRule ^flexible-led-module-solution/in/uae/?$ flexible-led-module-in-uae.php [L,NC]
 RewriteRule ^flexible-led-display/?$ flexible-led-display.php [L,NC]
 RewriteRule ^control-room-led-display-in-uae/?$ control-room-led-display-in-uae.php [L,NC]
+RewriteRule ^kinetic-led-display-in-uae/?$ kinetic-led-display-in-uae.php [L,NC]
 
 # ----------------------------------------------------------------------
 # 3. ADMIN PANEL ROUTING
