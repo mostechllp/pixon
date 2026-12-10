@@ -92,8 +92,8 @@ $og_base_url = 'https://www.pixonglobal.com';
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap">
   </noscript>
-  <link rel="preload" href="style.css?v=4" as="style">
-  <link href="style.css?v=4" rel="stylesheet">
+  <link rel="preload" href="style.css?v=5" as="style">
+  <link href="style.css?v=5" rel="stylesheet">
   <!-- Hero video: avoid GPU translate layers that soften clarity -->
   <style>
     #hero-bg-video {
