@@ -245,10 +245,10 @@
     <!-- ======================== CONTENT ======================== -->
     <div class="blog-content-container">
       
-      <!-- Main Heading / H1 Title -->
-      <h1 class="blog-h1-title">
+      <!-- Main Heading / H2 Title -->
+      <h2 class="blog-h1-title">
         Indoor LED Screen Installation in UAE | PIXON Technologies
-      </h1>
+      </h2>
 
       <!-- Exact Content From PDF -->
       <article class="blog-body-text">

@@ -287,10 +287,10 @@
 
     <div class="blog-content-container">
 
-      <!-- Main Heading / H1 Title -->
-      <h1 class="blog-h1-title">
+      <!-- Main Heading / H2 Title -->
+      <h2 class="blog-h1-title">
         Outdoor LED Display Solutions
-      </h1>
+      </h2>
       <p style="font-size: 1.2rem; font-weight: 600; color: #0A3DFF; margin-bottom: 24px;">
         Designed for Visibility. Built for Outdoor Performance.
       </p>
