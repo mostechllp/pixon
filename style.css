@@ -472,44 +472,44 @@ button {
 
 #header.scrolled {
     height: 72px;
-    background: rgba(255, 255, 255, 0.94);
-    border-color: rgba(30, 136, 229, 0.15);
+    background: linear-gradient(90deg, #05082D 0%, #0A1A6E 100%);
+    border-color: rgba(0, 217, 255, 0.18);
     backdrop-filter: blur(24px) saturate(160%);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: 0 8px 32px rgba(30, 136, 229, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(4, 11, 79, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 #header.scrolled nav {
-    background: rgba(241, 245, 249, 0.9);
-    /* Frosty light capsule when scrolled for high text contrast */
-    border-color: rgba(30, 136, 229, 0.14);
+    background: #0A1033;
+    /* Deep navy capsule when scrolled for high text contrast */
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 #header.scrolled .nav-link {
-    color: #1E293B;
+    color: #FFFFFF;
 }
 
 #header.scrolled .nav-link:hover {
-    color: #0A3DFF;
-    background: rgba(10, 61, 255, 0.08);
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
 }
 
 #header.scrolled .nav-link.active {
-    color: #0A3DFF;
-    background: rgba(10, 61, 255, 0.1);
+    color: #FFFFFF;
+    background: #102A7A;
 }
 
 #header.scrolled .hamburger span {
-    background: #0F172A;
+    background: #FFFFFF;
 }
 
 #header.scrolled .hamburger {
-    background: rgba(30, 136, 229, 0.06);
-    border-color: rgba(30, 136, 229, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 #header.scrolled .hamburger:hover {
-    background: rgba(30, 136, 229, 0.12);
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .logo {
@@ -10813,21 +10813,26 @@ CQ SPLIT Î“Ã‡Ã¶ MODERN CLEAN CONTACT SECTION (LIGHT THEME)==============
 }
 
 #header.scrolled {
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: linear-gradient(90deg, #05082D 0%, #0A1A6E 100%) !important;
 }
 
 #header.scrolled nav {
-  background: #F1F5F9 !important;
+  background: #0A1033 !important;
 }
 
 #header.scrolled .nav-link {
-  color: #0F172A !important;
+  color: #FFFFFF !important;
   opacity: 1 !important;
 }
 
-#header.scrolled .nav-link:hover,
+#header.scrolled .nav-link:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  opacity: 1 !important;
+}
+
 #header.scrolled .nav-link.active {
-  color: #0A3DFF !important;
-  background: rgba(10, 61, 255, 0.1) !important;
+  color: #FFFFFF !important;
+  background: #102A7A !important;
   opacity: 1 !important;
 }
