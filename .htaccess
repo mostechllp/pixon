@@ -26,6 +26,9 @@ RewriteRule "(^|/)\." - [F,L]
 # BLOCK HACKED SPAM URLS (RETURN 410 GONE FOR IMMEDIATE GOOGLE DE-INDEXING)
 # ----------------------------------------------------------------------
 RewriteRule ^items(/.*)?$ - [G,L,NC]
+RewriteRule ^ajax(/.*)?$ - [G,L,NC]
+RewriteCond %{QUERY_STRING} ^shop/ [NC]
+RewriteRule ^$ - [G,L]
 
 # ----------------------------------------------------------------------
 # CANONICAL REDIRECTS: FORCE HTTPS & WWW (FIX DUPLICATE TITLE & META)
