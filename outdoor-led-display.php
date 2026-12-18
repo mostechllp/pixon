@@ -44,6 +44,66 @@
       }
     })();
   </script>
+
+  <script>
+    function toggleFaq(trigger) {
+
+        const item = trigger.closest('.faq-item');
+        const faqList = trigger.closest('.faq-list');
+
+        const isOpen = item.classList.contains('open');
+
+        // Close all FAQ items
+        faqList.querySelectorAll('.faq-item').forEach(function (faqItem) {
+
+            faqItem.classList.remove('open');
+
+            const faqTrigger = faqItem.querySelector('.faq-trigger');
+
+            faqTrigger.classList.remove('active');
+            faqTrigger.setAttribute('aria-expanded', 'false');
+
+            const iconSvg = faqTrigger.querySelector('.faq-icon svg');
+
+            // Change icon to plus
+            iconSvg.innerHTML =
+                '<line x1="12" y1="5" x2="12" y2="19"></line>' +
+                '<line x1="5" y1="12" x2="19" y2="12"></line>';
+
+        });
+
+        // Open clicked FAQ item
+        if (!isOpen) {
+
+            item.classList.add('open');
+
+            trigger.classList.add('active');
+
+            trigger.setAttribute('aria-expanded', 'true');
+
+            const iconSvg = trigger.querySelector('.faq-icon svg');
+
+            // Change icon to minus
+            iconSvg.innerHTML =
+                '<line x1="5" y1="12" x2="19" y2="12"></line>';
+
+        }
+
+    }
+
+    // Open first FAQ automatically
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const firstFaqTrigger =
+            document.querySelector('#faq .faq-trigger');
+
+        if (firstFaqTrigger) {
+            toggleFaq(firstFaqTrigger);
+        }
+
+    });
+</script>
+
   <meta charset="utf-8" />
   <base href="/" />
   <link rel="canonical" href="https://www.pixonglobal.com/outdoor-led-display" />
@@ -262,6 +322,147 @@
       color: #FFFFFF !important;
       text-decoration: none !important;
     }
+
+    /* FAQ Section */
+#faq {
+    margin-top: 42px;
+    font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+#faq .section-heading {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    color: #111827 !important;
+    font-size: clamp(22px, 2.8vw, 28px) !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    margin: 0 0 18px 0 !important;
+    letter-spacing: -0.02em;
+}
+
+/* FAQ List */
+#faq .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* FAQ Item */
+#faq .faq-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+/* FAQ Question Button */
+#faq .faq-trigger {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 13px 17px;
+    border: none;
+    background: #ffffff;
+
+    color: #111827;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+#faq .faq-trigger:hover {
+    background: #f8fafc;
+}
+
+/* Active Question */
+#faq .faq-trigger.active {
+    background: #eaf3ff;
+    color: #111827;
+}
+
+/* Question Text */
+#faq .faq-q-text {
+    flex: 1;
+}
+
+/* FAQ Icon */
+#faq .faq-icon {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+
+    color: #6b7280;
+    background: #ffffff;
+}
+
+/* Active Icon */
+#faq .faq-trigger.active .faq-icon {
+    border-color: #0872c9;
+    background: #0872c9;
+    color: #ffffff;
+}
+
+/* Icon SVG */
+#faq .faq-icon svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* FAQ Answer */
+#faq .faq-body {
+    display: none;
+
+    padding: 0 17px 17px;
+    background: #ffffff;
+
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.75;
+    font-weight: 400;
+}
+
+/* Show Answer */
+#faq .faq-item.open .faq-body {
+    display: block;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    #faq .section-heading {
+        font-size: 22px !important;
+    }
+
+    #faq .faq-trigger {
+        padding: 12px 13px;
+        font-size: 13px;
+    }
+
+    #faq .faq-body {
+        padding: 0 13px 14px;
+        font-size: 13px;
+    }
+}
+
   </style>
 </head>
 
@@ -447,6 +648,96 @@
           <a href="/contact" class="simple-cta-btn" style="color: #ffffff !important;">Request a Quote</a>
         </p>
       </article>
+
+     <div class="content-section" id="faq">
+
+    <h2 class="section-heading">
+        Frequently Asked Questions
+    </h2>
+
+    <div class="faq-list">
+
+        <div class="faq-item">
+
+            <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleFaq(this)"
+            >
+                <span class="faq-q-text">
+                    How much does an outdoor LED display cost in the UAE? 
+                </span>
+
+                <div class="faq-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+            </button>
+
+            <div class="faq-body">
+               The price depends on screen size, pixel pitch, brightness, structure and installation site. Contact PIXON with your requirements for a customised quote. 
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleFaq(this)"
+            >
+                <span class="faq-q-text">
+                    Can outdoor LED displays handle UAE weather? 
+                </span>
+
+                <div class="faq-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+            </button>
+
+            <div class="faq-body">
+                Yes, when specified for outdoor use. PIXON selects displays with high brightness for daylight visibility and suitable protection against dust and moisture. 
+            </div>
+
+        </div>
+        <div class="faq-item">
+
+            <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleFaq(this)"
+            >
+                <span class="faq-q-text">
+                    Does PIXON provide installation and after-sales support? 
+                </span>
+
+                <div class="faq-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+            </button>
+
+            <div class="faq-body">
+                Yes. PIXON handles the complete project, including consultation, design, supply, installation, testing, technical support and maintenance. 
+            </div>
+
+        </div>
+        
+
+    </div>
+
+</div>
 
     </div>
   </main>
