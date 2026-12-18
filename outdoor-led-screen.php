@@ -2,6 +2,82 @@
 
 <html lang="en">
 <head>
+
+<script>
+    function toggleFaq(trigger) {
+
+        const item = trigger.closest('.faq-item');
+        const faqList = trigger.closest('.faq-list');
+
+        const isOpen = item.classList.contains('open');
+
+        // Close all FAQ items
+        faqList.querySelectorAll('.faq-item').forEach(function (faqItem) {
+
+            faqItem.classList.remove('open');
+
+            const faqTrigger = faqItem.querySelector('.faq-trigger');
+
+            faqTrigger.classList.remove('active');
+            faqTrigger.setAttribute('aria-expanded', 'false');
+
+            const iconSvg = faqTrigger.querySelector('.faq-icon svg');
+
+            // Change icon to plus
+            iconSvg.innerHTML =
+                '<line x1="12" y1="5" x2="12" y2="19"></line>' +
+                '<line x1="5" y1="12" x2="19" y2="12"></line>';
+
+        });
+
+        // Open clicked FAQ item
+        if (!isOpen) {
+
+            item.classList.add('open');
+
+            trigger.classList.add('active');
+
+            trigger.setAttribute('aria-expanded', 'true');
+
+            const iconSvg = trigger.querySelector('.faq-icon svg');
+
+            // Change icon to minus
+            iconSvg.innerHTML =
+                '<line x1="5" y1="12" x2="19" y2="12"></line>';
+
+        }
+
+    }
+
+    // Open first FAQ automatically
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const firstFaqTrigger =
+            document.querySelector('#faq .faq-trigger');
+
+        if (firstFaqTrigger) {
+            toggleFaq(firstFaqTrigger);
+        }
+
+    });
+</script>
+
+<style>
+/* FAQ Section */
+#faq .faq-wrap{max-width:860px;margin:0 auto}
+#faq .faq-list{display:flex;flex-direction:column;gap:14px}
+#faq .faq-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;transition:border-color .25s,background .25s,box-shadow .25s}
+#faq .faq-item:hover{border-color:rgba(0,217,255,.45)}
+#faq .faq-item.open{background:rgba(0,217,255,.06);border-color:var(--accent-cyan,#00D9FF);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#faq .faq-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:transparent;border:0;color:#fff;text-align:left;font-family:'Poppins','Inter',sans-serif;font-size:1.02rem;font-weight:600;line-height:1.5;cursor:pointer}
+#faq .faq-q-text{flex:1}
+#faq .faq-icon{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);color:#fff;transition:background .25s,color .25s,border-color .25s}
+#faq .faq-trigger.active .faq-icon{background:var(--accent-cyan,#00D9FF);border-color:var(--accent-cyan,#00D9FF);color:#050B2D}
+#faq .faq-icon svg{width:14px;height:14px;stroke-width:2.2;stroke-linecap:round}
+#faq .faq-body{display:none;padding:0 24px 22px;color:rgba(255,255,255,.78);font-size:.98rem;line-height:1.8}
+#faq .faq-item.open .faq-body{display:block}
+@media(max-width:600px){#faq .faq-trigger{padding:16px;font-size:.95rem}#faq .faq-body{padding:0 16px 18px;font-size:.92rem}}
+</style>
 <meta charset="utf-8"/>
 <base href="/"/>
 <link rel="canonical" href="https://www.pixonglobal.com/products/outdoor-led-screen" />
@@ -279,8 +355,73 @@
 </div>
 </div>
 </section>
+
 <!-- ============================================================
-             SECTION 5: CTA / GET STARTED
+             SECTION 5: FAQ
+             ============================================================ -->
+<section class="section" id="faq">
+<div class="container">
+<div class="section-header text-center">
+<div class="section-label">FAQ</div>
+<h2 class="section-title">Frequently Asked <span class="hero-title-accent">Questions</span></h2>
+</div>
+
+<div class="faq-wrap">
+<div class="faq-list">
+
+<div class="faq-item">
+<button class="faq-trigger" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+<span class="faq-q-text">Can outdoor LED screens withstand the UAE’s heat and dust?</span>
+<div class="faq-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<line x1="12" y1="5" x2="12" y2="19"></line>
+<line x1="5" y1="12" x2="19" y2="12"></line>
+</svg>
+</div>
+</button>
+<div class="faq-body">
+Yes. A weatherproof, high-brightness screen with proper cooling performs well in UAE conditions. PIXON recommends the right solution based on your site.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-trigger" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+<span class="faq-q-text">Which pixel pitch is best for an outdoor LED screen?</span>
+<div class="faq-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<line x1="12" y1="5" x2="12" y2="19"></line>
+<line x1="5" y1="12" x2="19" y2="12"></line>
+</svg>
+</div>
+</button>
+<div class="faq-body">
+It depends on the viewing distance. P3–P4 suits close viewing, while P6–P10 is better for billboards and large venues.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-trigger" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+<span class="faq-q-text">Do I need a permit for an outdoor LED screen in the UAE?</span>
+<div class="faq-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<line x1="12" y1="5" x2="12" y2="19"></line>
+<line x1="5" y1="12" x2="19" y2="12"></line>
+</svg>
+</div>
+</button>
+<div class="faq-body">
+Outdoor advertising screens generally need approval. Requirements vary by emirate and location, so check with the relevant authority before installation.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================================
+             SECTION 6: CTA / GET STARTED
              ============================================================ -->
     <!-- ============================================================
          SECTION 7: CTA
@@ -320,6 +461,9 @@
             </div>
         </div>
     </div>
+
+
+    
 </section>
 </main>
 <!-- ======================== FOOTER ======================== -->
