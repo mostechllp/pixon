@@ -127,7 +127,36 @@
   }
   </script>
 
+ <!-- JSON-LD FAQ schema  -->
 
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "How much does an outdoor LED display cost in the UAE?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The price depends on screen size, pixel pitch, brightness, structure and installation site. Contact PIXON with your requirements for a customised quote."
+    }
+  },{
+    "@type": "Question",
+    "name": "Can outdoor LED displays handle UAE weather?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, when specified for outdoor use. PIXON selects displays with high brightness for daylight visibility and suitable protection against dust and moisture."
+    }
+  },{
+    "@type": "Question",
+    "name": "Does PIXON provide installation and after-sales support?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. PIXON handles the complete project, including consultation, design, supply, installation, testing, technical support and maintenance."
+    }
+  }]
+}
+</script>
 
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="Explore reliable Outdoor LED Display solutions for bright, durable, and engaging outdoor communication, advertising, events, and commercial applications." name="description" />
