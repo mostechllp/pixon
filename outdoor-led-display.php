@@ -762,6 +762,56 @@
             </div>
 
         </div>
+        <div class="faq-item">
+
+            <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleFaq(this)"
+            >
+                <span class="faq-q-text">
+                    What pixel pitch is suitable for outdoor LED displays? 
+                </span>
+
+                <div class="faq-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+            </button>
+
+            <div class="faq-body">
+                The ideal pixel pitch depends on viewing distance, screen size and application. Popular options include P2.5 , P3,P3.9, P4,P4.8, P5, P6, P8 and P10. PIXON helps select the right solution for your project. 
+            </div>
+
+        </div>
+        <div class="faq-item">
+
+            <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+                onclick="toggleFaq(this)"
+            >
+                <span class="faq-q-text">
+                    What brightness is recommended for outdoor LED screens in the UAE?
+                </span>
+
+                <div class="faq-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+            </button>
+
+            <div class="faq-body">
+                Outdoor LED screens typically require 5,000–8,000 nits or more, depending on sunlight exposure and installation location, to maintain clear visibility during daylight. 
+            </div>
+
+        </div>
         
 
     </div>
