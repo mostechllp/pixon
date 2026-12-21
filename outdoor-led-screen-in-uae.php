@@ -127,6 +127,37 @@
   }
   </script>
 
+   <!-- JSON-LD FAQ schema  -->
+
+   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Can outdoor LED screens withstand the UAE’s heat and dust?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A weatherproof, high-brightness screen with proper cooling performs well in UAE conditions. PIXON recommends the right solution based on your site."
+    }
+  },{
+    "@type": "Question",
+    "name": "Which pixel pitch is best for an outdoor LED screen?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the viewing distance. P3–P4 suits close viewing, while P6–P10 is better for billboards and large venues."
+    }
+  },{
+    "@type": "Question",
+    "name": "Do I need a permit for an outdoor LED screen in the UAE?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Outdoor advertising screens generally need approval. Requirements vary by emirate and location, so check with the relevant authority before installation."
+    }
+  }]
+}
+</script>
+
 
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="Looking for outdoor LED screens in UAE? Pixon delivers weatherproof, ultra-bright LED display solutions for advertising, corporate events, and retail spaces." name="description" />

@@ -127,6 +127,37 @@
   }
   </script>
 
+  <!-- JSON-LD FAQ schema  -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Can PIXON customise LED screens for my space?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. PIXON recommends the screen size and specifications based on your space, viewing distance and content needs."
+    }
+  },{
+    "@type": "Question",
+    "name": "Should I choose an indoor or outdoor LED screen?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Indoor screens are ideal for offices, retail stores and exhibitions. Outdoor screens offer the higher brightness and weather resistance needed for advertising and open spaces."
+    }
+  },{
+    "@type": "Question",
+    "name": "How do I choose the right LED screen supplier in the UAE?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Choose a supplier who handles everything from product selection to installation and commissioning. PIXON Technologies offers complete LED display solutions for businesses, events and commercial projects."
+    }
+  }]
+}
+</script>
+
 
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="Looking for a reliable LED Screen Supplier? Pixon offers quality LED display solutions for exhibitions, events, retail spaces, offices, and advertising." name="description" />
