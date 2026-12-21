@@ -138,7 +138,7 @@
     "name": "How much does an outdoor LED display cost in the UAE?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The price depends on screen size, pixel pitch, brightness, structure and installation site. Contact PIXON with your requirements for a customised quote."
+      "text": "The price depends on screen size, pixel pitch, brightness, structure, and installation site. Contact PIXON with your requirements for a customised quote."
     }
   },{
     "@type": "Question",
@@ -149,10 +149,24 @@
     }
   },{
     "@type": "Question",
-    "name": "Does PIXON provide installation and after-sales support?",
+    "name": "Can outdoor LED displays handle UAE weather?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. PIXON handles the complete project, including consultation, design, supply, installation, testing, technical support and maintenance."
+      "text": "Yes, when specified for outdoor use. PIXON selects displays with high brightness for daylight visibility and suitable protection against dust and moisture."
+    }
+  },{
+    "@type": "Question",
+    "name": "What pixel pitch is suitable for outdoor LED displays?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The ideal pixel pitch depends on viewing distance, screen size, and application. Popular options include P2.5, P3, P3.9, P4, P4.8, P5, P6, P8, and P10. PIXON helps select the right solution for your project."
+    }
+  },{
+    "@type": "Question",
+    "name": "What pixel pitch is suitable for outdoor LED displays?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The ideal pixel pitch depends on viewing distance, screen size, and application. Popular options include P2.5, P3, P3.9, P4, P4.8, P5, P6, P8, and P10. PIXON helps select the right solution for your project."
     }
   }]
 }

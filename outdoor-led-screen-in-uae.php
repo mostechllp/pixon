@@ -126,10 +126,10 @@
     }]
   }
   </script>
+  
+  <!-- JSON-LD FAQ schema  -->
 
-   <!-- JSON-LD FAQ schema  -->
-
-   <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
