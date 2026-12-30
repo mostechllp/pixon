@@ -250,19 +250,23 @@ $og_base_url = 'https://www.pixonglobal.com';
     }
 
     @media (max-width: 767px) {
+      #hero {
+        margin-top: 88px;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1024 / 1536;
+        width: 100%;
+      }
+
       #hero-intro-banner::before {
-        content: "";
-        position: absolute;
-        inset: -20px;
-        background: url("assets/new-year-banner-mobile.jpg") center center / cover no-repeat;
-        filter: blur(22px) brightness(0.45);
-        transform: scale(1.06);
-        z-index: 0;
+        display: none;
       }
 
       #hero-intro-banner img {
         z-index: 1;
-        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         object-position: center center;
       }
 
@@ -270,8 +274,8 @@ $og_base_url = 'https://www.pixonglobal.com';
         z-index: 2;
         background: linear-gradient(
           to top,
-          rgba(2, 8, 23, 0.85) 0%,
-          rgba(2, 8, 23, 0.45) 28%,
+          rgba(2, 8, 23, 0.82) 0%,
+          rgba(2, 8, 23, 0.42) 32%,
           rgba(2, 8, 23, 0) 55%
         );
       }
@@ -280,7 +284,7 @@ $og_base_url = 'https://www.pixonglobal.com';
         z-index: 3;
         align-items: flex-end;
         justify-content: center;
-        padding: 0 20px 32px;
+        padding: 0 18px 28px;
       }
 
       .intro-banner-text {
@@ -763,8 +767,8 @@ $og_base_url = 'https://www.pixonglobal.com';
       <!-- Intro Banner Image (matches full video dimensions, shows for 5.5s, then fades to video) -->
       <div id="hero-intro-banner">
         <picture>
-          <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg">
-          <img src="assets/new-year-banner-web.jpg?v=2" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
+          <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg?v=2">
+          <img src="assets/new-year-banner-web.jpg?v=3" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
         </picture>
         <div class="intro-banner-scrim" aria-hidden="true"></div>
         <div class="intro-banner-overlay">
