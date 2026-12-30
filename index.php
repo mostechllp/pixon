@@ -119,17 +119,7 @@ $og_base_url = 'https://www.pixonglobal.com';
           rgba(2, 6, 23, 0.5) 100%);
     }
 
-    /* Match #hero box to exact banner aspect ratio so 100% of the image is visible
-       and matches the exact width/height of the video with zero jump or cropping. */
-    #hero {
-      margin-top: 88px;
-      height: auto !important;
-      min-height: 0 !important;
-      aspect-ratio: 1600 / 568;
-      width: 100%;
-    }
-
-    /* Temporary Intro Banner (5.5s before hero video) — exact same box as #hero-bg-video */
+    /* Temporary Intro Banner (5.5s before hero video) — exact same full-screen box as #hero-bg-video */
     #hero-intro-banner {
       position: absolute;
       inset: 0;
@@ -260,17 +250,24 @@ $og_base_url = 'https://www.pixonglobal.com';
     }
 
     @media (max-width: 767px) {
-      #hero {
-        margin-top: 72px;
-        aspect-ratio: 1024 / 1536;
+      #hero-intro-banner::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: url("assets/new-year-banner-mobile.jpg") center center / cover no-repeat;
+        filter: blur(22px) brightness(0.45);
+        transform: scale(1.06);
+        z-index: 0;
       }
 
       #hero-intro-banner img {
-        object-fit: cover;
+        z-index: 1;
+        object-fit: contain;
         object-position: center center;
       }
 
       .intro-banner-scrim {
+        z-index: 2;
         background: linear-gradient(
           to top,
           rgba(2, 8, 23, 0.85) 0%,
@@ -280,6 +277,7 @@ $og_base_url = 'https://www.pixonglobal.com';
       }
 
       .intro-banner-overlay {
+        z-index: 3;
         align-items: flex-end;
         justify-content: center;
         padding: 0 20px 32px;
@@ -290,9 +288,19 @@ $og_base_url = 'https://www.pixonglobal.com';
         max-width: 100%;
       }
 
-      .intro-banner-title,
+      .intro-banner-title {
+        display: block;
+        font-size: clamp(24px, 6.8vw, 32px);
+        line-height: 1.2;
+        letter-spacing: 0;
+        margin: 0 0 8px 0;
+      }
+
       .intro-banner-subtitle {
-        display: none;
+        display: block;
+        font-size: clamp(13px, 3.8vw, 16px);
+        line-height: 1.4;
+        margin: 0 0 18px 0;
       }
 
       .intro-banner-actions {
@@ -321,6 +329,16 @@ $og_base_url = 'https://www.pixonglobal.com';
       #hero .hero-actions .btn,
       #hero .hero-actions .btn-ghost-white {
         width: auto !important;
+      }
+
+      /* Prevent ILLUMINATE IN EVERY DIMENSION letters/lines from overlapping on mobile */
+      #hero .hero-title {
+        font-size: clamp(24px, 6.5vw, 34px) !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        padding: 0 8px !important;
       }
     }
 
@@ -746,7 +764,7 @@ $og_base_url = 'https://www.pixonglobal.com';
       <div id="hero-intro-banner">
         <picture>
           <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg">
-          <img src="assets/new-year-banner-web.jpg" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
+          <img src="assets/new-year-banner-web.jpg?v=2" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
         </picture>
         <div class="intro-banner-scrim" aria-hidden="true"></div>
         <div class="intro-banner-overlay">
