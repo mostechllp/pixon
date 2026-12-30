@@ -767,8 +767,8 @@ $og_base_url = 'https://www.pixonglobal.com';
       <!-- Intro Banner Image (matches full video dimensions, shows for 5.5s, then fades to video) -->
       <div id="hero-intro-banner">
         <picture>
-          <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg">
-          <img src="assets/new-year-banner-web.jpg?v=2" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
+          <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg?v=2">
+          <img src="assets/new-year-banner-web.jpg?v=3" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
         </picture>
         <div class="intro-banner-scrim" aria-hidden="true"></div>
         <div class="intro-banner-overlay">
