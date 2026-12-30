@@ -118,6 +118,228 @@ $og_base_url = 'https://www.pixonglobal.com';
           rgba(2, 6, 23, 0.2) 65%,
           rgba(2, 6, 23, 0.5) 100%);
     }
+
+    /* Match #hero box to exact banner aspect ratio so 100% of the image is visible
+       and matches the exact width/height of the video with zero jump or cropping. */
+    #hero {
+      margin-top: 88px;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 1600 / 568;
+      width: 100%;
+    }
+
+    /* Temporary Intro Banner (5.5s before hero video) — exact same box as #hero-bg-video */
+    #hero-intro-banner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      background-color: #030a1c;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.8s ease-out, visibility 0s linear 0.8s;
+      overflow: hidden;
+    }
+
+    #hero-intro-banner picture,
+    #hero-intro-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .intro-banner-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        90deg,
+        rgba(2, 8, 23, 0.72) 0%,
+        rgba(2, 8, 23, 0.42) 38%,
+        rgba(2, 8, 23, 0.08) 62%,
+        rgba(2, 8, 23, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .intro-banner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(28px, 5vw, 84px);
+      pointer-events: auto;
+    }
+
+    .intro-banner-text {
+      max-width: 520px;
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .intro-banner-title {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(32px, 4.2vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0 0 18px 0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .intro-banner-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 0 32px 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .intro-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .intro-btn-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0072ff 0%, #00b4ff 100%);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 132, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .intro-btn-explore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 132, 255, 0.5);
+      color: #ffffff;
+    }
+
+    .intro-btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(2, 8, 23, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .intro-btn-contact:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    @media (max-width: 767px) {
+      #hero {
+        margin-top: 72px;
+        aspect-ratio: 1024 / 1536;
+      }
+
+      #hero-intro-banner img {
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .intro-banner-scrim {
+        background: linear-gradient(
+          to top,
+          rgba(2, 8, 23, 0.85) 0%,
+          rgba(2, 8, 23, 0.45) 28%,
+          rgba(2, 8, 23, 0) 55%
+        );
+      }
+
+      .intro-banner-overlay {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 20px 32px;
+      }
+
+      .intro-banner-text {
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .intro-banner-title,
+      .intro-banner-subtitle {
+        display: none;
+      }
+
+      .intro-banner-actions {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .intro-btn-explore,
+      .intro-btn-contact {
+        padding: 11px 20px;
+        font-size: 14px;
+      }
+
+      /* Ensure Explore Solutions & Contact Us buttons stay visible on mobile video hero */
+      #hero .hero-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        width: auto !important;
+        gap: 10px !important;
+        padding: 0 !important;
+      }
+
+      #hero .hero-actions .btn,
+      #hero .hero-actions .btn-ghost-white {
+        width: auto !important;
+      }
+    }
+
+    #hero-intro-banner.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #hero .hero-content,
+    #hero #hero-audio-toggle {
+      transition: opacity 0.8s ease-out;
+    }
+
+    #hero.intro-banner-active .hero-content,
+    #hero.intro-banner-active #hero-audio-toggle {
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 
   <style>
@@ -519,7 +741,37 @@ $og_base_url = 'https://www.pixonglobal.com';
   <?php include 'header.php'; ?>
   <main>
     <!-- ======================== HERO ======================== -->
-    <section aria-label="Hero section" id="hero">
+    <section aria-label="Hero section" id="hero" class="intro-banner-active">
+      <!-- Intro Banner Image (matches full video dimensions, shows for 5.5s, then fades to video) -->
+      <div id="hero-intro-banner">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/new-year-banner-mobile.jpg">
+          <img src="assets/new-year-banner-web.jpg" alt="Happy New Year 2027 - Pixon Technologies LLC" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="intro-banner-scrim" aria-hidden="true"></div>
+        <div class="intro-banner-overlay">
+          <div class="intro-banner-text">
+            <h2 class="intro-banner-title">Illuminate in<br>Every Dimension</h2>
+            <p class="intro-banner-subtitle">Brighter Ideas. Bigger Possibilities.</p>
+            <div class="intro-banner-actions">
+              <a class="intro-btn-explore" href="#services">
+                Explore
+                <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="16">
+                  <line x1="5" x2="19" y1="12" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a class="intro-btn-contact" href="/contact">
+                Contact Us
+                <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- Full-screen video background -->
       <div class="hero-bg">
         <video aria-hidden="true" autoplay="" id="hero-bg-video" loop="" muted="" playsinline="" preload="none" poster="assets/home-banner-poster.webp" data-src="assets/home-banner-video.mp4">
@@ -568,6 +820,17 @@ $og_base_url = 'https://www.pixonglobal.com';
         </div>
       </div>
     </section>
+    <script>
+      (function () {
+        var hero = document.getElementById('hero');
+        var introBanner = document.getElementById('hero-intro-banner');
+        if (!hero || !introBanner) return;
+        setTimeout(function () {
+          introBanner.classList.add('is-hidden');
+          hero.classList.remove('intro-banner-active');
+        }, 5500);
+      })();
+    </script>
     <!-- ======================== OUR CLIENTS TICKER ======================== -->
       <section aria-label="Our Clients" class="brands-marquee-section">
         <div class="marquee-header">
